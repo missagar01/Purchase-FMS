@@ -37,7 +37,7 @@ export default function GeneratePurchaseOrder() {
   const [errors, setErrors] = useState({})
 
   // Google Sheet Details
-  const sheetId = "16RE9_B2BReWXp1V3AUR0cy9804Liy9OCVzxx07hb0Lo"
+  const sheetId = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
   const sheetName = "INDENT-PO"
   // const googleDriveFolderId = "1AJN168FQbmoDFzSO0sh8VikdA3v_5i4e"
 
@@ -233,7 +233,7 @@ export default function GeneratePurchaseOrder() {
 
       // Create the request to upload the file to Google Drive via Apps Script
       const apiUrl =
-        "https://script.google.com/macros/s/AKfycbzlUxEQNUf-bwthQLjzcvm0gMsJUx5hAK8B-Enn9O3kpIy1oLhWSrbc9tThiAI7iCnLZA/exec"
+        "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
 
       const formData = new FormData()
       formData.append("action", "uploadFile")
@@ -337,7 +337,7 @@ export default function GeneratePurchaseOrder() {
 
       // Create the request to update the Google Sheet
       const apiUrl =
-        "https://script.google.com/macros/s/AKfycbzlUxEQNUf-bwthQLjzcvm0gMsJUx5hAK8B-Enn9O3kpIy1oLhWSrbc9tThiAI7iCnLZA/exec"
+        "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
 
       const requestData = {
         action: "update",

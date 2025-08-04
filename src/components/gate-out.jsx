@@ -15,10 +15,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 // Constants
-const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"
+const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
 const DELIVERY_SHEET = "DELIVERY"
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec"
+  "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
 
 // Helper functions
 const parseGoogleSheetsDate = (dateValue) => {
@@ -168,7 +168,8 @@ export default function DeliveryManagement() {
 
     try {
       const cacheBuster = new Date().getTime()
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:AB1000&t=${cacheBuster}`
+      // const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:AB1000&t=${cacheBuster}`
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:AG1000&t=${cacheBuster}`
 
       const response = await fetch(url)
       if (!response.ok) throw new Error(`Failed to fetch delivery data: ${response.status}`)
@@ -221,11 +222,11 @@ export default function DeliveryManagement() {
             qtyDifference: getCellValue(19), // Column T
             physicalImageOfProduct: getCellValue(20), // Column U
             imageOfWeightSlip: getCellValue(21), // Column V
-            columnW: getCellValue(22), // Column W
-            columnX: getCellValue(23), // Column X
-            outTime: getCellValue(25), // Column Z
-            vehicleOutDate: getCellValue(26), // Column AA
-            status: getCellValue(27), // Column AB
+            columnW: getCellValue(27), // Column W
+            columnX: getCellValue(28), // Column X
+            outTime: getCellValue(30), // Column Z
+            vehicleOutDate: getCellValue(31), // Column AA
+            status: getCellValue(32), // Column AB
             rawCells: row.c ? row.c.map((cell) => (cell ? (cell.f ?? cell.v) : "")) : [],
           }
         })
@@ -367,23 +368,29 @@ export default function DeliveryManagement() {
 
       // Update only the specific columns we want:
       // Column X (index 23) - Timestamp
-      updateRowData[23] = timestamp;
+      updateRowData[28] = timestamp;
 
       // Column Z (index 25) - Out time
-      updateRowData[25] = formData.outTime;
+      updateRowData[30] = formData.outTime;
 
       // Column AA (index 26) - Vehicle Out Date
-      updateRowData[26] = formattedVehicleOutDate;
+      updateRowData[31] = formattedVehicleOutDate;
 
       // Column AB (index 27) - Status
-      updateRowData[27] = formData.status;
+      updateRowData[32] = formData.status;
 
       // Remove any accidental updates to other columns
       // Specifically clear any unintended timestamp updates
       updateRowData[15] = ""; // Column P (16)
+      updateRowData[16] = ""; // Column P (16)
+      updateRowData[18] = ""; // Column P (16)
+      updateRowData[19] = ""; // Column P (16)
+      updateRowData[17] = ""; // Column P (16)
+
+
       // updateRowData[21] = ""; // Column V (22)
-      updateRowData[22] = ""; // Column V (22)
-      updateRowData[24] = ""; // Column V (22)
+      updateRowData[20] = ""; // Column V (22)
+      updateRowData[27] = ""; // Column V (22)
 
       const updateParams = new URLSearchParams({
         action: "update",

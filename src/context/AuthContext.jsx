@@ -13,7 +13,7 @@ export function AuthProvider({ children }) {
   const [allowedSteps, setAllowedSteps] = useState([]);
 
   // --- HARDCODED GOOGLE SHEET CONFIGURATION ---
-  const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"; // Your Google Sheet ID
+  const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"; // Your Google Sheet ID
   const SHEET_NAME = "Login"; // The exact name of your login sheet tab
   // --- END HARDCODED CONFIG ---
 

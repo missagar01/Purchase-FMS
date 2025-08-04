@@ -20,13 +20,13 @@ import { toast } from "sonner"
 import { Truck, History, FileText, Loader2, AlertTriangle, Info, CheckCircle, XCircle, Search, RefreshCw } from "lucide-react"
 
 // Constants
-const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"
+const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
 const DELIVERY_SHEET_NAME = "DELIVERY"
 const LAB_SHEET_NAME = "LAB"
 const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec"
+  "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
 const DATA_START_ROW = 7
-const DRIVE_FOLDER_ID = "1N75bNbUqJGnraflyhIqDY2pzJH2zMium"
+const DRIVE_FOLDER_ID = "19gBJCPM4S-0byYdXY-UdHwr4pCxpvIvD"
 
 // Column indices (0-based, adjusted for gviz response)
 const LIFT_NO_COL = 1 // B
@@ -44,11 +44,13 @@ const PHYSICAL_CONDITION_COL = 18 // S
 const QTY_DIFFERENCE_COL = 19 // T
 const PHYSICAL_IMAGE_COL = 20 // U
 const WEIGHT_SLIP_IMAGE_COL = 21 // V
-const OUT_TIME_COL = 25 // Z
-const VEHICLE_OUT_DATE_COL = 26 // AA
-const STATUS_COL = 27 // AB
+const OUT_TIME_COL = 31 // Z
+const VEHICLE_OUT_DATE_COL = 32 // AA
+const STATUS_COL = 33 // AB
 const PLANNED_COL = 28 // AC
 const AH_CONDITION_COL = 33 // AH
+const P_CONDITION_COL = 15 // AH
+const Q_CONDITION_COL = 16 // AH
 const AI_CONDITION_COL = 34 // AI
 const TOTAL_TESTING_COL = 36 // AK
 const NEED_MORE_TESTING_COL = 37 // AL
@@ -366,8 +368,8 @@ export default function DeliveryTracking() {
             }
 
             // Get AH and AI values for filtering
-            const ahValue = getStringValue(AH_CONDITION_COL)
-            const aiValue = getStringValue(AI_CONDITION_COL)
+            const ahValue = getStringValue(P_CONDITION_COL)
+            const aiValue = getStringValue(Q_CONDITION_COL)
 
             // Skip rows where both AH and AI are empty (these are likely empty rows or headers)
             if (!ahValue && !aiValue) {

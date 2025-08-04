@@ -31,8 +31,8 @@ export default function IndentForm() {
   const [isLoading, setIsLoading] = useState(true);
   const [lastIndentNumberNumeric, setLastIndentNumberNumeric] = useState(0);
 
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec";
-  const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec";
+  const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0";
   const MASTER_SHEET_NAME = "MASTER";
   const SHEET_NAME = "INDENT";
 

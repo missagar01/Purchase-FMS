@@ -35,8 +35,8 @@ export default function IndentApproval() {
 
   // Google Sheet configuration
   const scriptUrl =
-    "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec"
-  const sheetId = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"
+    "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
+  const sheetId = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
   const sheetName = "INDENT"
 
   // Fetch data from Google Sheets

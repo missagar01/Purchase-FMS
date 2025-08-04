@@ -17,14 +17,14 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 // Constants
-const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"
+const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
 const DELIVERY_SHEET = "DELIVERY"
-const SKA_API_URL = "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec"
-const FMS_SHEET_ID = "1RWxBXCtaZI6Ho05-8LpLzXK3vFDMGU7zS9h6kqXXN_Y"
+const SKA_API_URL = "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
+const FMS_SHEET_ID = "1Tm1azWfZlIrWUuVCzPg1BU0HA7gyJ2STjGSbt9Ujrl0"
 const FMS_SHEET_NAME = "FMS"
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbx3taDYQb8l6sT5pUieAHf6ODLCBa8EHKHnry61FeIFPovae8qkOsKIj4tzZ-waXrKjKw/exec"
-const DRIVE_FOLDER_ID = "1nB9vOp4dkazFpr95wIbgw1rZtzj6L6Cg"
+  "https://script.google.com/macros/s/AKfycbzx8c1JmnTauCsmrxBGBbUS_trTuAwNMJbdc7CSpVi_LZ8x4UgwU8J2LgdRtOrKkuz47w/exec"
+const DRIVE_FOLDER_ID = "18H5Fo8NhNlf_n1z4AVpnlw3PwU0zm-i6"
 
 // Column Definitions for Pending Table - Action moved to first position
 const PENDING_COLUMNS_META = [
@@ -180,7 +180,7 @@ export default function DeliveryManagement() {
           return {
             id: `fms-${index}`,
             liftNo: getCellValue(2), // Column C - Lift No
-            planned1: getCellValue(8), // Column I - Planned 1
+            planned1: getCellValue(20), // Column I - Planned 1
           }
         })
         .filter((row) => row !== null && row.liftNo !== "")
@@ -206,7 +206,7 @@ export default function DeliveryManagement() {
     setError(null)
 
     try {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:V1000`
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:AA1000`
       const response = await fetch(url)
       if (!response.ok) throw new Error(`Failed to fetch delivery data: ${response.status}`)
 
@@ -253,12 +253,12 @@ export default function DeliveryManagement() {
             transporterName: getCellValue(12), // Column M
             partyWeighmentCopy: getCellValue(13), // Column N
             motherBill: getCellValue(14), // Column O
-            columnP: getCellValue(15), // Column P
-            columnQ: getCellValue(16), // Column Q
-            physicalCondition: getCellValue(18), // Column S
-            qtyDifference: getCellValue(19), // Column T
-            physicalImageOfProduct: getCellValue(20), // Column U
-            imageOfWeightSlip: getCellValue(21), // Column V
+            columnP: getCellValue(20), // Column P
+            columnQ: getCellValue(21), // Column Q
+            physicalCondition: getCellValue(23), // Column S
+            qtyDifference: getCellValue(24), // Column T
+            physicalImageOfProduct: getCellValue(25), // Column U
+            imageOfWeightSlip: getCellValue(26), // Column V
           }
         })
         .filter((row) => row !== null)
@@ -528,14 +528,14 @@ export default function DeliveryManagement() {
       })
 
       // Prepare update data for the existing row
-      const updateRowData = Array(22).fill("") // Assuming 22 columns (A to V)
+      const updateRowData = Array(27).fill("") // Assuming 22 columns (A to V)
 
       // Keep existing data and update specific columns
-      updateRowData[16] = timestamp // Column Q - Actual 1 (timestamp)
-      updateRowData[18] = formData.physicalCondition // Column S - Physical Condition
-      updateRowData[19] = formData.qtyDifference // Column T - Qty Difference
-      updateRowData[20] = physicalImageUrl // Column U - Physical Image Of Product
-      updateRowData[21] = weightSlipImageUrl // Column V - Image Of Weight Slip
+      updateRowData[21] = timestamp // Column Q - Actual 1 (timestamp)
+      updateRowData[23] = formData.physicalCondition // Column S - Physical Condition
+      updateRowData[24] = formData.qtyDifference // Column T - Qty Difference
+      updateRowData[25] = physicalImageUrl // Column U - Physical Image Of Product
+      updateRowData[26] = weightSlipImageUrl // Column V - Image Of Weight Slip
 
       console.log("Updating sheet with data:", updateRowData)
 

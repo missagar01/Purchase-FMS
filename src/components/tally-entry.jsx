@@ -23,10 +23,10 @@ import {
 } from "lucide-react"
 
 // --- Constants ---
-const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"
+const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
 const SHEET_NAME = "PO"
 const DATA_START_ROW = 7
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec"
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
 
 // Column indices from Google Sheet (0-based)
 const ColumnIndices = {

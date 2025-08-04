@@ -16,10 +16,10 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 // Constants
-const SHEET_ID = "19Za1BvjKvHT01rzDOPLS_MErnuEJd6__l7C_4lUgLlg"
+const SHEET_ID = "1anieQUil_dNGVPSVFtmGyb3n7pK5VW0Ke2Mp8WT6_p0"
 const DELIVERY_SHEET = "DELIVERY"
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbx3_COAFa1T6tCTjJT8Ip0ep7Qy83wA7ZpJteErgfzZ-gQG0Zf8Yxw6iTspQ5oGy6Q/exec"
+  "https://script.google.com/macros/s/AKfycbz8XVg0XNuljI-lCF1VXiq8jABeHpj2TDlG-Rrsn09zFYEeyxBx8ikkpxTxJSMWrga-/exec"
 
 // Helper functions
 const parseGoogleSheetsDate = (dateValue) => {
@@ -240,7 +240,7 @@ export default function DeliveryManagement() {
 
     try {
       const cacheBuster = new Date().getTime()
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:AH1000&t=${cacheBuster}`
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET)}&range=A7:AL1000&t=${cacheBuster}`
 
       const response = await fetch(url)
       if (!response.ok) throw new Error(`Failed to fetch delivery data: ${response.status}`)
@@ -290,16 +290,16 @@ export default function DeliveryManagement() {
             driverNumber: getCellValue(10), // Column K
             billImage: getCellValue(11), // Column L - Bill Image
             transporterName: getCellValue(12), // Column M
-            physicalCondition: getCellValue(18), // Column S
-            qtyDifference: getCellValue(19), // Column T
-            physicalImageOfProduct: getCellValue(20), // Column U
-            imageOfWeightSlip: getCellValue(21), // Column V
-            outTime: getCellValue(25), // Column Z
-            vehicleOutDate: getCellValue(26), // Column AA
-            planned: getCellValue(28), // Column AC
-            timestamp: getCellValue(29), // Column AD
-            status: getCellValue(31), // Column AF
-            remarks: getCellValue(32), // Column AG
+            physicalCondition: getCellValue(23), // Column S
+            qtyDifference: getCellValue(24), // Column T
+            physicalImageOfProduct: getCellValue(25), // Column U
+            imageOfWeightSlip: getCellValue(26), // Column V
+            outTime: getCellValue(30), // Column Z
+            vehicleOutDate: getCellValue(31), // Column AA
+            planned: getCellValue(33), // Column AC
+            timestamp: getCellValue(34), // Column AD
+            status: getCellValue(36), // Column AF
+            remarks: getCellValue(37), // Column AG
             rawCells: row.c ? row.c.map((cell) => (cell ? (cell.f ?? cell.v) : "")) : [],
           }
         })
@@ -453,14 +453,18 @@ export default function DeliveryManagement() {
       }
 
       // Update specific columns
-      updateRowData[29] = timestamp // Column AD - Time stamp
-      updateRowData[31] = formData.status // Column AF - Status
-      updateRowData[32] = formData.remarks // Column AG - Remarks
+      updateRowData[34] = timestamp // Column AD - Time stamp
+      updateRowData[36] = formData.status // Column AF - Status
+      updateRowData[37] = formData.remarks // Column AG - Remarks
       updateRowData[15] = ""; // Column P (16)
-      updateRowData[28] = ""; // Column P (16)
-      updateRowData[22] = ""; // Column P (16)
-      updateRowData[30] = ""; // Column P (16)
+      updateRowData[17] = ""; // Column P (16)
+      updateRowData[18] = ""; // Column P (16)
+      updateRowData[19] = ""; // Column P (16)
+      updateRowData[20] = ""; // Column P (16)
+      updateRowData[27] = ""; // Column P (16)
+      updateRowData[29] = ""; // Column P (16)
       updateRowData[33] = ""; // Column P (16)
+      updateRowData[35] = ""; // Column P (16)
 
 
 
